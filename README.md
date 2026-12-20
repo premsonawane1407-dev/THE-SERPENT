@@ -21,7 +21,7 @@ The page plays the film by itself (about 6.8 minutes, six acts, no pages). The v
 | wheel / touch drag | move faster (down) or run backwards (up); the extra speed fades by itself |
 | `Space` | pause / resume (it eases to a stop) |
 | `Left` / `Right` (or PageUp/PageDown) | previous / next chapter: the camera FLIES there along its path, never cuts |
-| the six marks at the bottom (wake with the pointer) | same, by clicking |
+| the six marks on the timeline at the bottom (faint at rest, they wake with the pointer and stay awake while hovered; each sits where its stage starts, so the progress line reaches it when the stage begins) | **click = jump straight to that stage**, forwards or backwards: the picture dips to black (0.3 s), the playhead is placed on the stage's first frame, and it fades up (0.9 s). No flight through the acts in between. A pause set with `Space` is kept. `Tab` + `Enter` works too |
 | `R` / `Home`, or the quiet "begin again" at the end | start over |
 | pointer | a damped parallax; in the finale the coil's head follows it |
 

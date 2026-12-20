@@ -7,7 +7,7 @@ import { PLATE } from './serpent/plate.js';
 import { heroView } from './serpent/hero.js';
 import { createPost } from './core/Post.js';
 import { createDirector } from './experience/Director.js';
-import { CHAPTER_DEFS } from './experience/Story.js';
+import { CHAPTER_DEFS, DURATION } from './experience/Story.js';
 import { createFilm } from './ui/Film.js';
 import { createCallouts } from './ui/Callouts.js';
 import { createWorld } from './world/World.js';
@@ -32,8 +32,9 @@ async function boot() {
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
   let director;
   const film = createFilm({
-    chapters: CHAPTER_DEFS.map((c) => ({ name: c.name })),
-    onSeekChapter: (i) => director.seekChapter(i),
+    chapters: CHAPTER_DEFS.map((c) => ({ name: c.name, t: c.t })),
+    duration: DURATION,
+    onSeekChapter: (i) => director.jumpChapter(i),
     onRestart: () => director.restart(),
   });
   const callouts = createCallouts();

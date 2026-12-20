@@ -33,6 +33,7 @@ export function createDirector({ camera, post, lights, serpent, spine, ui, callo
     playing: true,
     active: true, // false while the dev free-camera has the lens
     seeking: false,
+    jumpFade: 1, // 1 normally; dips to 0 for a moment while a click on the rail cuts to another stage
     ended: false,
     pointer: new THREE.Vector2(),
     parallax: new THREE.Vector2(),
@@ -191,7 +192,7 @@ export function createDirector({ camera, post, lights, serpent, spine, ui, callo
     world.update(state.t, dt, pose.w, camera, dist * pose.fk, pose.ap);
     callouts?.update(state.t, camera, hdOk ? _hd : null, dt);
     post.setFocus(dist * pose.fk, pose.ap);
-    post.setFade(pose.fade);
+    post.setFade(pose.fade * state.jumpFade);
     lights.drive(pose.light);
     lights.aimAt(pose.aim, pose.aimW);
 
@@ -330,6 +331,30 @@ export function createDirector({ camera, post, lights, serpent, spine, ui, callo
     resetCues(Math.max(t0, t)); // a flight does not replay the cues it passes over
   }
   const seekChapter = (i) => seek(tl.chapters[Math.min(tl.chapters.length - 1, Math.max(0, i))].t + 0.01);
+  /**
+   * A click on a chapter mark: a direct jump. The picture dips to black (0.3 s), the playhead is placed on the first frame of the chapter
+   * while it is dark, and the stage fades up (0.9 s). Nothing in between is drawn, so there is no 8-second flight through the other acts;
+   * the keyboard's arrow keys still glide, as before. A second click while one is running takes over from wherever the fade is.
+   */
+  let jumpTween = null;
+  function jumpChapter(i) {
+    const t = tl.chapters[Math.min(tl.chapters.length - 1, Math.max(0, i))].t + 0.01;
+    jumpTween?.kill();
+    seekTween?.kill();
+    state.seeking = false;
+    state.boost = 0;
+    const f = { v: state.jumpFade };
+    const set = () => (state.jumpFade = f.v);
+    jumpTween = gsap
+      .timeline()
+      .to(f, { v: 0, duration: 0.3 * Math.max(0.15, f.v), ease: 'power2.in', onUpdate: set })
+      .add(() => {
+        f.v = 0;
+        set();
+        seek(t, { instant: true }); // a pause set with Space is kept: the stage simply appears, held
+      })
+      .to(f, { v: 1, duration: 0.9, ease: 'power2.out', onUpdate: set, onComplete: () => (jumpTween = null) });
+  }
   const nextChapter = () => seekChapter(chapterAt(state.t) + 1);
   const prevChapter = () => {
     const c = chapterAt(state.t);
@@ -383,6 +408,7 @@ export function createDirector({ camera, post, lights, serpent, spine, ui, callo
     update,
     seek,
     seekChapter,
+    jumpChapter,
     nextChapter,
     prevChapter,
     restart,
