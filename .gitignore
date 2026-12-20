@@ -1,0 +1,12 @@
+node_modules/
+dist/
+tools/out/
+*.log
+.DS_Store
+
+# local tooling
+.claude/
+
+# third-party photographs used only as private visual targets: never published, never shipped
+references/*
+!references/README.md

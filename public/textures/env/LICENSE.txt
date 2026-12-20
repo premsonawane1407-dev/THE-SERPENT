@@ -1,0 +1,4 @@
+These textures are CC0 (public domain) assets from Poly Haven (https://polyhaven.com), by Rob Tuytel.
+  bark_*  = "Bark Brown 01"  https://polyhaven.com/a/bark_brown_01
+  sand_*  = "Sand 01"        https://polyhaven.com/a/sand_01
+1k JPEG maps: diffuse, normal (OpenGL), roughness. No attribution is required; credited here anyway.
